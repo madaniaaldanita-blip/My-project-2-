@@ -15,67 +15,73 @@ public class MainMenuUI : MonoBehaviour
 
     void Start()
     {
-        // Pastikan saat mulai, layar Home yang terbuka dan Exit tertutup
+        // Saat game pertama kali dijalankan:
+        // 1. Tampilkan layar utama
+        // 2. Pastikan Exit Panel dalam kondisi mati/tersembunyi
         OpenHome();
-        exitPanel.SetActive(false); 
+        if (exitPanel != null)
+        {
+            exitPanel.SetActive(false); 
+        }
     }
 
+    // Fungsi untuk mematikan semua panel agar tidak tumpang tindih
     private void HideAllPanels()
     {
-        homePanel.SetActive(false);
-        levelPanel.SetActive(false);
-        mapPanel.SetActive(false);
-        guidePanel.SetActive(false);
-        collectionPanel.SetActive(false);
-        settingPanel.SetActive(false);
+        if (homePanel) homePanel.SetActive(false);
+        if (levelPanel) levelPanel.SetActive(false);
+        if (mapPanel) mapPanel.SetActive(false);
+        if (guidePanel) guidePanel.SetActive(false);
+        if (collectionPanel) collectionPanel.SetActive(false);
+        if (settingPanel) settingPanel.SetActive(false);
     }
 
+    // Fungsi Navigasi
     public void OpenHome()
     {
         HideAllPanels();
-        homePanel.SetActive(true);
+        if (homePanel) homePanel.SetActive(true);
     }
 
     public void OpenLevel()
     {
         HideAllPanels();
-        levelPanel.SetActive(true);
+        if (levelPanel) levelPanel.SetActive(true);
     }
 
     public void OpenMap()
     {
         HideAllPanels();
-        mapPanel.SetActive(true);
+        if (mapPanel) mapPanel.SetActive(true);
     }
 
     public void OpenCollection()
     {
         HideAllPanels();
-        collectionPanel.SetActive(true);
+        if (collectionPanel) collectionPanel.SetActive(true);
     }
 
     public void OpenGuide()
     {
         HideAllPanels();
-        guidePanel.SetActive(true);
+        if (guidePanel) guidePanel.SetActive(true);
     }
     
     public void OpenSetting()
     {
         HideAllPanels();
-        settingPanel.SetActive(true);
+        if (settingPanel) settingPanel.SetActive(true);
     }
 
-    // --- FUNGSI UNTUK EXIT POPUP ---
-    
+    // Fungsi untuk Exit Popup
     public void ShowExitPopup()
     {
-        exitPanel.SetActive(true);
+        if (exitPanel) exitPanel.SetActive(true);
     }
 
     public void CancelExit()
     {
-        exitPanel.SetActive(false);
+        if (exitPanel) exitPanel.SetActive(false);
     }
 
     public void ConfirmExit()
