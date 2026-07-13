@@ -15,6 +15,12 @@ public class MainMenuUI : MonoBehaviour
     // Fungsi Utama Buka/Tutup Panduan
     public void OpenGuide() { guidePanel.SetActive(true); ShowDasar(); }
     public void CloseGuide() { guidePanel.SetActive(false); }
+    
+    public void CloseGuidePanel()
+    {
+        // Ini akan mematikan seluruh GuidePanel
+        guidePanel.SetActive(false); 
+    }
 
     // Fungsi Utama Pop-up Exit
     public void ShowExitPopup() { popupExitPanel.SetActive(true); } 
@@ -24,7 +30,12 @@ public class MainMenuUI : MonoBehaviour
     public void ShowDasar() { HideAll(); dasarPanel.SetActive(true); }
     public void ShowKontrol() { HideAll(); kontrolPanel.SetActive(true); }
     public void ShowItem() { HideAll(); itemPanel.SetActive(true); }
-    public void ShowTips() { HideAll(); tipsPanel.SetActive(true); }
+    public void ShowTips() 
+    { 
+        Debug.Log("ShowTips() dipanggil!"); 
+        HideAll(); 
+        tipsPanel.SetActive(true); 
+    }
 
     private void HideAll()
     {
